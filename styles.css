@@ -142,6 +142,26 @@ em { font-weight: 400; }
 @media (max-width: 480px) {
   .hero-card { padding: 19px 18px 16px; min-height: 425px; }.hero-copy { font-size: .84rem; }.card-topline, .card-footer { font-size: 7px; }.choice-card { min-height: 365px; padding: 20px; }.choice-description { margin-top: 25px; }.about-section { padding-top: 84px; }.moments-strip { gap: 9px; }.moment { min-height: 190px; }.moment-quote { min-height: 155px; }.work-section, .credentials-section { padding-left: 5vw; padding-right: 5vw; }.case-loansakhi, .case-risk { padding: 17px; }.case-stats { margin: 0 -17px -17px; }.case-stats div { padding: 13px 17px; }.case-main h3 { font-size: clamp(3.8rem, 19vw, 5.4rem); }.case-art { min-height: 315px; }.sakhi-phone { transform: translate(-50%,-48%) rotate(11deg) scale(.86); }.sakhi-ring { transform: translate(-50%,-50%) scale(.8); }.ring-c { transform: translate(-50%,-50%) rotate(31deg) scale(.7); }.case-detail { padding: 100px 0 63px; }.case-constellation, .analysis-ledger { margin-left: -5vw; margin-right: -5vw; }.constellation-map { transform: scale(.83); transform-origin: center; margin: 0 -35px; }.credential-gallery { gap: 10px; margin-top: 45px; }.credential-card { padding: 5px; }.credential-card figcaption { padding: 8px 3px 2px; font-size: 8px; }.hpair-card { width: 70%; }.contact-actions { display: grid; }.contact-button, .secondary-button { width: 100%; }.launch-copy h2 { font-size: 4rem; }
 }
+@supports (animation-timeline: view()) {
+  html { scroll-timeline-name: --page-scroll; scroll-timeline-axis: block; }
+  .hero::before { animation: hero-breathe linear both; animation-timeline: --page-scroll; animation-range: cover 0% cover 80%; }
+  .gravity-field { animation: hero-drift linear both; animation-timeline: --page-scroll; animation-range: cover 0% exit 100%; }
+  .hero-card { animation: hero-card-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+  .section-marker, .choice-heading, .choice-card, .role-picker, .about-grid, .moments-strip, .work-intro, .case-study, .credentials-heading, .credential-card, .contact-inner { animation: scroll-reveal linear both; animation-timeline: view(); animation-range: entry 8% cover 34%; }
+  .choice-card:nth-child(2), .moments-strip > :nth-child(2), .credential-card:nth-child(2) { animation-delay: 120ms; }
+  .choice-card:nth-child(3), .moments-strip > :nth-child(3), .credential-card:nth-child(3) { animation-delay: 220ms; }
+  .case-art, .constellation-map, .risk-art { animation: art-parallax linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  .launch-rail { view-timeline-name: --work-rail; view-timeline-axis: block; }
+  .rail-dot { animation: rail-progress linear both; animation-timeline: --work-rail; animation-range: entry 0% exit 100%; }
+}
+
+@keyframes hero-breathe { from { opacity: 1; transform: scale(1); } to { opacity: .55; transform: scale(1.18); } }
+@keyframes hero-drift { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -62%) rotate(18deg); } }
+@keyframes hero-card-rise { from { opacity: .2; transform: translateY(12vh) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes scroll-reveal { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes art-parallax { from { transform: translateY(7%); } to { transform: translateY(-7%); } }
+@keyframes rail-progress { from { left: 0; } to { left: calc(100% - 10px); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
