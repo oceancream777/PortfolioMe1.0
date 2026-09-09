@@ -114,7 +114,7 @@
         <div class="about-grid">
           <div class="portrait-stack reveal">
             <div class="portrait-frame primary-portrait">
-              <img src="public/assets/aryan-tokyo.jpg" alt="Aryan Mahanta at the HPAIR Asia Conference in Tokyo" />
+              <img src="aryan-tokyo.jpg" alt="Aryan Mahanta at the HPAIR Asia Conference in Tokyo" />
             </div>
             <div class="portrait-note">Curiosity<br />travels well.</div>
             <div class="portrait-stamp">TOKYO<br />2025</div>
@@ -135,11 +135,11 @@
         </div>
         <div class="moments-strip">
           <figure class="moment moment-wide reveal">
-            <img src="public/assets/hpair-leads.jpg" alt="HPAIR lead delegates on stage in Tokyo" />
+            <img src="hpair-leads.jpg" alt="HPAIR lead delegates on stage in Tokyo" />
             <figcaption>Leading a delegation at HPAIR Asia, Tokyo.</figcaption>
           </figure>
           <figure class="moment moment-tall reveal">
-            <img src="public/assets/aryan-tokyo-walk.jpg" alt="Aryan walking on a tree-lined street in Tokyo" />
+            <img src="aryan-tokyo-walk.jpg" alt="Aryan walking on a tree-lined street in Tokyo" />
             <figcaption>Finding perspective between rooms.</figcaption>
           </figure>
           <div class="moment-quote reveal">
@@ -165,6 +165,49 @@
         </div>
 
         <div class="journey product-journey" data-journey-panel="product">
+          <article class="case-study recovpilot-feature reveal" id="recovpilot" aria-labelledby="recovpilot-title">
+            <div class="recovpilot-topline">
+              <span>00 / FEATURED AGENT SYSTEM</span>
+              <span>RAZORPAY BUILDATHON</span>
+            </div>
+            <div class="recovpilot-layout">
+              <div class="recovpilot-copy">
+                <p class="eyebrow">CAUSAL INTELLIGENCE FOR REVENUE RECOVERY</p>
+                <h3 id="recovpilot-title">Recov<em>Pilot.</em></h3>
+                <p class="recovpilot-lead">An AI recovery agent that asks a better question: not “what is most likely to pay?” but “what action creates net-new recovery without needlessly giving away margin?”</p>
+                <p class="recovpilot-body">I built the decision system around treatment lift, integrity checks that keep reward-poisoning out of the learning loop, and Blue/Green policy promotion that can roll back when evidence changes.</p>
+                <div class="recovpilot-actions">
+                  <a class="case-link" href="https://github.com/oceancream777/RecovPilot" target="_blank" rel="noreferrer">View project source <span>↗</span></a>
+                  <a class="recovpilot-jump" href="#recovpilot-detail">See the thinking <span>↓</span></a>
+                </div>
+              </div>
+              <div class="recovpilot-visual">
+                <div class="recovpilot-halo" aria-hidden="true"></div>
+                <img src="recovpilot-agent.png" alt="Layered platform visual for the RecovPilot revenue recovery agent" />
+                <div class="agent-status"><span></span>DECISION PATH / LLM-FREE</div>
+                <div class="agent-signal signal-one">P(ACTION) − P(CONTROL)</div>
+                <div class="agent-signal signal-two">INTEGRITY GATE</div>
+              </div>
+            </div>
+            <div class="recovpilot-proofs" aria-label="RecovPilot capabilities">
+              <div><span>01</span><strong>Causal T-Learner</strong><p>Ranks actions by incremental net recovery, not vanity conversion.</p></div>
+              <div><span>02</span><strong>Integrity Gate</strong><p>Quarantines suspicious reward-farming before it can distort policy learning.</p></div>
+              <div><span>03</span><strong>Blue / Green Policies</strong><p>Promotes challengers offline and rolls back when the canary fails.</p></div>
+            </div>
+          </article>
+
+          <article class="case-study recovpilot-detail" id="recovpilot-detail">
+            <div class="detail-top reveal">
+              <p class="eyebrow">THE RECOVPILOT PRINCIPLE</p>
+              <h3>Decisioning is not prediction.<br /><em>It is accountable action.</em></h3>
+            </div>
+            <div class="recovpilot-principles">
+              <article class="recovpilot-principle reveal"><span>COUNTERFACTUAL</span><h4>Protect margin, not just conversion.</h4><p>Every action is compared against a no-action control, so discounts only win when their added recovery outweighs their cost.</p></article>
+              <article class="recovpilot-principle reveal"><span>INTEGRITY</span><h4>Keep the learning loop clean.</h4><p>Velocity, device, IP concentration, and downstream-quality signals can route a case to review or quarantine it from training.</p></article>
+              <article class="recovpilot-principle reveal"><span>CONTROL</span><h4>Make autonomy reversible.</h4><p>Guardrails constrain the model, human approval covers risky link execution, and Challenger policies earn promotion through evidence.</p></article>
+            </div>
+          </article>
+
           <article class="case-study case-loansakhi reveal">
             <div class="case-kicker">01 / PRODUCT CASE STUDY</div>
             <div class="case-layout">
@@ -209,9 +252,9 @@
               <p>Across regulated finance, growth, and research, I’ve repeatedly translated high-stakes complexity into a visible decision path.</p>
             </div>
             <div class="constellation-map" aria-label="A map of selected product work">
-              <button class="map-node node-one" type="button" data-tip="Razorpay-powered merchant credit scoring | 10K+ merchants"><span>01</span>Credit Engine</button>
-              <button class="map-node node-two" type="button" data-tip="Compliance-aligned onboarding for a projected $15B AUM ETF platform"><span>02</span>Japan ETF</button>
-              <button class="map-node node-three" type="button" data-tip="KYC/AML automation and a SWIFT transparency layer"><span>03</span>Trade Finance</button>
+              <button class="map-node node-one" type="button" data-tip="Causal recovery agent with integrity gates and reversible policy learning"><span>01</span>RecovPilot</button>
+              <button class="map-node node-two" type="button" data-tip="Razorpay-powered merchant credit scoring | 10K+ merchants"><span>02</span>Credit Engine</button>
+              <button class="map-node node-three" type="button" data-tip="Compliance-aligned onboarding for a projected $15B AUM ETF platform"><span>03</span>Japan ETF</button>
               <div class="map-orbit orbit-a"></div><div class="map-orbit orbit-b"></div><div class="map-core">AM</div>
             </div>
           </article>
@@ -256,10 +299,11 @@
           <article class="case-study analysis-ledger reveal">
             <div class="ledger-heading"><p class="eyebrow">SELECTED ANALYTICAL WORK</p><h3>A wide lens, held <em>close.</em></h3></div>
             <div class="ledger-list">
-              <article><span>01</span><div><h4>Trade finance due diligence</h4><p>UCP 600, ISP98, URDG 758 and SWIFT MT700/720 patterns turned into sharper operational and risk visibility.</p></div><b>EUROEXIM BANK</b></article>
-              <article><span>02</span><div><h4>Japan ETF market research</h4><p>Modelled a $15B AUM / 500K-user investment onboarding opportunity across market sizing, adoption, and portfolio design.</p></div><b>UNIVERSITY OF TOKYO</b></article>
-              <article><span>03</span><div><h4>Geopolitical &amp; credit forecasting</h4><p>Built a scenario prototype joining CDS, FX, commodity, macro, and geopolitical data into interpretable stress tests.</p></div><b>QUANT PROTOTYPE</b></article>
-              <article><span>04</span><div><h4>Growth intelligence</h4><p>Designed scoring, segmentation, and test loops across APAC and EU outreach to prioritise high-intent cohorts.</p></div><b>ONELAB VENTURES</b></article>
+              <article><span>01</span><div><h4>RecovPilot</h4><p>Built a causal revenue-recovery agent that compares action lift with a no-action control, preserves merchant margin, and isolates compromised feedback.</p></div><a href="https://github.com/oceancream777/RecovPilot" target="_blank" rel="noreferrer">PROJECT SOURCE ↗</a></article>
+              <article><span>02</span><div><h4>Trade finance due diligence</h4><p>UCP 600, ISP98, URDG 758 and SWIFT MT700/720 patterns turned into sharper operational and risk visibility.</p></div><b>EUROEXIM BANK</b></article>
+              <article><span>03</span><div><h4>Japan ETF market research</h4><p>Modelled a $15B AUM / 500K-user investment onboarding opportunity across market sizing, adoption, and portfolio design.</p></div><b>UNIVERSITY OF TOKYO</b></article>
+              <article><span>04</span><div><h4>Geopolitical &amp; credit forecasting</h4><p>Built a scenario prototype joining CDS, FX, commodity, macro, and geopolitical data into interpretable stress tests.</p></div><b>QUANT PROTOTYPE</b></article>
+              <article><span>05</span><div><h4>Growth intelligence</h4><p>Designed scoring, segmentation, and test loops across APAC and EU outreach to prioritise high-intent cohorts.</p></div><b>ONELAB VENTURES</b></article>
             </div>
           </article>
         </div>
@@ -271,9 +315,9 @@
           <p>From formal research credentials to international leadership, these are milestones - not the whole story.</p>
         </div>
         <div class="credential-gallery">
-          <figure class="credential-card oracle-card reveal"><img src="public/assets/oracle-certificate.png" alt="Oracle Certified Foundations Associate certificate" /><figcaption>Oracle Certified AI Foundations Associate <span>2026</span></figcaption></figure>
-          <figure class="credential-card nism-card reveal"><img src="public/assets/nism-certificate.png" alt="NISM Series XV Research Analyst certificate" /><figcaption>NISM Series XV Research Analyst <span>2026</span></figcaption></figure>
-          <figure class="credential-card hpair-card reveal"><img src="public/assets/hpair-certificate.jpeg" alt="HPAIR Lead Delegate certificate" /><figcaption>HPAIR Lead Delegate <span>2025</span></figcaption></figure>
+          <figure class="credential-card oracle-card reveal"><img src="oracle-certificate.png" alt="Oracle Certified Foundations Associate certificate" /><figcaption>Oracle Certified AI Foundations Associate <span>2026</span></figcaption></figure>
+          <figure class="credential-card nism-card reveal"><img src="nism-certificate.png" alt="NISM Series XV Research Analyst certificate" /><figcaption>NISM Series XV Research Analyst <span>2026</span></figcaption></figure>
+          <figure class="credential-card hpair-card reveal"><img src="hpair-certificate.jpeg" alt="HPAIR Lead Delegate certificate" /><figcaption>HPAIR Lead Delegate <span>2025</span></figcaption></figure>
         </div>
       </section>
 
