@@ -1,0 +1,102 @@
+[
+  {
+    "path": "Me/IMG_0617.jpg",
+    "bytes": 40258,
+    "sha256": "56e47b1a80126cdfb7c364f1a89a46dc1dbe1711554b6bad947a1c38a2f48bcf"
+  },
+  {
+    "path": "Me/IMG_5833_Original.jpg",
+    "bytes": 90601,
+    "sha256": "0c22c3449806c8c05c2060cc821d22278a79123e092a183bce32067f8978afa5"
+  },
+  {
+    "path": "Bike/b1.jpg",
+    "bytes": 75431,
+    "sha256": "d2771b806ce22ca506169e5eb3dac637f5b18d384949036e296477d894a2ae3c"
+  },
+  {
+    "path": "Bike/b2.jpeg",
+    "bytes": 61139,
+    "sha256": "0acac46472f74a4a88c9d098889893baeaeb242e5c9232ecc6d2ef2fa5904a7e"
+  },
+  {
+    "path": "Certs/nism-certificate.png",
+    "bytes": 6681734,
+    "sha256": "bae3008472b44fbf715c4fe73f6d58b04c8f85e7d779e45e042c7b23d42b9d17"
+  },
+  {
+    "path": "Certs/oracle-certificate.png",
+    "bytes": 778500,
+    "sha256": "a2059aebfe924049d6f2c2dfd396c1694997ef703d4ce206474d4cd7a886333f"
+  },
+  {
+    "path": "DIFC_Tabby/6a9cfc94-debc-44af-83d0-55f7e5e816ee.JPG",
+    "bytes": 298058,
+    "sha256": "96a2a0491faaca767180d0357ddea3d436a6a12f77186b715a9d063f2dbd0750"
+  },
+  {
+    "path": "DIFC_Tabby/9db40214-124b-45ed-b9e6-4a6b44766493.JPG",
+    "bytes": 213702,
+    "sha256": "943450d9b676d45f5dc5fbc4081efe81dc51533da534ebb150cb34978784b1ee"
+  },
+  {
+    "path": "Ecell_VIT/IIT_Bombay/IMG_6248.HEIC",
+    "bytes": 1915732,
+    "sha256": "db8df1c02707757fed51968102a885084aee37511b21cd985c018a960f4ceca9"
+  },
+  {
+    "path": "Ecell_VIT/IMG_8611.HEIC",
+    "bytes": 3275635,
+    "sha256": "7afe41c31cfdd6ce5ca415ba3e250a8fc798c9b12d0ef91064878c8568158b80"
+  },
+  {
+    "path": "Prj_Pics/recovpilot-agent.png",
+    "bytes": 13057,
+    "sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c"
+  },
+  {
+    "path": "Resume/Aryan_Mahanta_ConRes_updated.pdf",
+    "bytes": 71609,
+    "sha256": "cdc928e74bc6ea2580f520ae5c5d1dcc5fc71406bf0efcbaf00d7217b9c2f4ff"
+  },
+  {
+    "path": "Resume/Aryan_Mahanta_HybRes.pdf",
+    "bytes": 126853,
+    "sha256": "4eb804b31907c1a7d8e27c400e9556795acf96f4c6e7b438d28e96638cd79ac5"
+  },
+  {
+    "path": "Resume/Aryan_Mahanta_ProdRes.pdf",
+    "bytes": 91370,
+    "sha256": "6644752476d2ff85af94ab6937c419f7e9e890a246a0cd1f84d7ce9bd0ff7a2a"
+  },
+  {
+    "path": "UTokyo_Harvard_International/aryan-tokyo-walk.jpg",
+    "bytes": 3437505,
+    "sha256": "9ae528dec2675ccfa5a0c7a3bd2cc69840aeb52b0989e4cfd532446889ba764d"
+  },
+  {
+    "path": "UTokyo_Harvard_International/aryan-tokyo.jpg",
+    "bytes": 394412,
+    "sha256": "e1b5f9205a998810c511309f30f367741415e19e308321d463060177be476ab7"
+  },
+  {
+    "path": "UTokyo_Harvard_International/hpair-certificate.jpeg",
+    "bytes": 98558,
+    "sha256": "0f5cf9afed94ff65200ffe999c4b076755d4245afa5c7495c221a85a253cb002"
+  },
+  {
+    "path": "UTokyo_Harvard_International/hpair-leads.jpg",
+    "bytes": 166645,
+    "sha256": "bc4f3523a90490e1b441565ee8f8ae4579154e6e79d9d1dd8722380050481716"
+  },
+  {
+    "path": "UTokyo_Harvard_International/hpair-moment.jpg",
+    "bytes": 359601,
+    "sha256": "b6809c9a359aea32414b79dd4683c78b882137b83dc5972bdcb0b7a0e91b9134"
+  },
+  {
+    "path": "Vision.pdf",
+    "bytes": 428913,
+    "sha256": "b8013523c5fcd1dbf7d9942e745cb171586166ca211db1b19b17a3e98316b9c9"
+  }
+]

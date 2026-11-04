@@ -1,0 +1,23 @@
+export type Source = "product" | "hybrid" | "consulting" | "vision";
+export type Milestone = {
+  id: string;
+  title: string;
+  district: string;
+  category: string;
+  date: string;
+  role: string;
+  summary: string;
+  problem: string;
+  actions: string[];
+  outcomes: string[];
+  caveat: string;
+  tools: string[];
+  sources: Source[];
+  photos: string[];
+  links?: { label: string; url: string }[];
+  motif: string;
+  color: string;
+  pose: number;
+  beats: [string, string, string];
+  quote: string;
+};
