@@ -1,8 +1,18 @@
 # Start here — from this finished codebase to Emergent
 
+## Your code is already on GitHub
+
+- Repository: https://github.com/oceancream777/PortfolioMe1.0
+- Release branch: **codex/dam-city-memory-lane**
+- Application directory: **app/**
+- Browse the code: https://github.com/oceancream777/PortfolioMe1.0/tree/codex/dam-city-memory-lane/app
+- This branch adds the new simulator separately. The repository root contains the older portfolio; do not import that as the app.
+
+Use the existing release branch below; you do **not** need to create another repository or upload the ZIP unless GitHub import is unavailable.
+
 ## The shortest route
 
-1. Put the **contents of this app directory** in a GitHub repository or branch. If importing a repository that contains this app as a subfolder, tell Emergent the exact app path. The package.json supplied here is the application root.
+1. Select the repository and release branch above. Tell Emergent that **app/** is the application root, with package.json named dam-city. If the import UI cannot select a subfolder, import the branch and instruct Emergent to work from app/.
 2. In Emergent, create a **new web-app job** and choose its GitHub import option. Connect `oceancream777`, authorise the chosen repository, and select the release branch. Do not start from an empty app-generation prompt and hope it finds the code later.
 3. Set the actual per-run credit limit in Emergent before sending each prompt. Keep Maxx / high-effort modes off unless a demonstrated blocker needs them.
 4. Paste `01-IMPORT-AND-VERIFY.md`. Inspect its output and the preview.

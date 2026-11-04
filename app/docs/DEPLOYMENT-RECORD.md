@@ -1,6 +1,6 @@
 # Fill this out in Emergent after release
 
-- GitHub repository / branch:
+- GitHub repository / branch: oceancream777/PortfolioMe1.0 — codex/dam-city-memory-lane (app/)
 - Final source commit:
 - Emergent project:
 - Production URL:

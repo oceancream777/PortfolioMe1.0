@@ -20,7 +20,7 @@ Forty-six output files include the interactive entry, 15 static case studies, Wo
 
 ## Still requires the owner's hosting account
 
-- The GitHub repository upload / authorised push and Emergent import.
+- The release branch has been pushed to oceancream777/PortfolioMe1.0 as codex/dam-city-memory-lane; the new application is app/. Emergent import remains to be completed.
 - Emergent preview runtime, current plan prices/limits and actual remaining credits.
 - Managed email connector or webhook configuration, sender verification, production origin, proxy-aware/shared rate limiting if required by the host, and real inbox receipt.
 - Publishing, live HTTPS URL, physical iPhone Safari / Android, hosted cold-load performance, and real Wispr Flow app dictation into the focused field. Tests validate committed text; they do not impersonate the Wispr desktop client.
