@@ -20,3 +20,5 @@ Useful issue prompts, only when reproduced:
 - “The bike reaches [specific stop] but the memory does not start. Trace target -> roadPath -> onVisit -> rideMode before changing the engine.”
 - “The Hindi transcript [exact text] was not recognised. Add only the required conservative alias in src/engine.ts and a regression test.”
 - “The email endpoint returns [status]. Keep the form and narrative intact; repair only the server integration.”
+
+For the owner's visual revision, use docs/CYBERPUNK-REVISION.md. Validate these five items explicitly: cyberpunk city; meaningful actor/object action; factual explanatory captions; visible years/ranges; backseat POV behind Aryan during travel. Work on the weakest remaining item in one capped run. Preserve the completed voice/diary/email behavior and source content.

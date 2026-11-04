@@ -3431,3 +3431,232 @@ dialog[data-panel="press"] .press-intro {
     max-width: none;
   }
 }
+/* Night-city art direction: readable glass panels against neon streets. */
+.game-app {
+  --green: #176a83;
+  --muted: #b3c3dc;
+  --line: #354666;
+  --cream: #101a30;
+  color: #e6f1ff;
+  background: #080d26;
+}
+.game-app h1,
+.game-app h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 650;
+  letter-spacing: -1.5px;
+}
+.game-app h1 em {
+  color: #59edff;
+}
+.game-app p {
+  color: #b9c8e1;
+}
+.game-app .eyebrow {
+  color: #7fdce9;
+}
+.game-logo,
+.game-topbar nav,
+.checkpoint,
+.game-booking,
+.journey-chip,
+.moment-popup,
+.passenger-console,
+.diary-pocket,
+.speedometer,
+.game-finale > div:first-child,
+.game-finale .receipt {
+  background: #111c34ef;
+  border: 1px solid #3d6581;
+  color: #e9f4ff;
+  box-shadow: 0 0 22px #00ccff12;
+}
+.game-logo .brand-mark {
+  background: #164c68;
+  color: #72f6ff;
+}
+.game-logo small,
+.checkpoint small,
+.moment-tag,
+.journey-chip > span,
+.speedometer span {
+  color: #9ab8d3;
+}
+.game-app .primary,
+.console-go {
+  background: #164f74;
+  color: #d9fcff;
+  border: 1px solid #4deaff;
+}
+.game-app .secondary,
+.console-stop,
+.purpose-game button,
+.game-app .chips button {
+  background: #182742;
+  border: 1px solid #47718d;
+  color: #dcf5ff;
+}
+.game-app .primary:hover {
+  background: #235d8c;
+}
+.game-app .command-box {
+  background: #0b142a;
+  border-color: #385774;
+}
+.game-app input,
+.game-app textarea,
+.game-app select {
+  color: #e3f4ff;
+}
+.game-app input::placeholder {
+  color: #91a6c0;
+}
+.command-box input {
+  color: #e3f4ff;
+}
+.driver-caption {
+  background: #09162cec;
+  border-color: #3d6e8c;
+}
+.driver-caption p {
+  color: #d9edff;
+}
+.driver-caption > span {
+  color: #67edff;
+}
+.radar {
+  background: #0c1939de;
+  border-color: #4d88a0;
+}
+.radar small,
+.radar-north {
+  color: #b4e9f8;
+}
+.radar-road-v,
+.radar-road-h {
+  background: #356784;
+}
+.radar-rider {
+  color: #6cffff;
+}
+.moment-popup {
+  border-left: 3px solid #f145c6;
+}
+.moment-beat {
+  color: #75ebf2;
+}
+.event-year {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  color: #68f1ff;
+  border: 1px solid #37647e;
+  padding: 6px 9px;
+  margin: 12px 0 0;
+  background: #09162a;
+}
+.enable-memories {
+  position: absolute;
+  z-index: 6;
+  top: 180px;
+  left: 28px;
+  padding: 10px 13px;
+  background: #11233d;
+  color: #8af4ff;
+  border: 1px solid #398eae;
+  border-radius: 6px;
+  font-size: 11px;
+}
+.game-app dialog,
+.game-app dialog[data-panel="press"],
+.game-app dialog[data-panel="diary"] {
+  background: #101a30f5;
+  color: #e7f2ff;
+  border-color: #385879;
+}
+.game-app .dialog-top,
+.game-app .dialog-ride-actions {
+  border-color: #354666;
+}
+.game-app .answer,
+.game-app .source-note,
+.game-app .work-card,
+.game-app .language-dialogue {
+  background: #17253c;
+  color: #e5f0ff;
+  border-color: #385879;
+}
+.game-app .language-dialogue span[lang="hi"] {
+  color: #b9d6e8;
+}
+.game-app .language-dialogue input,
+.game-app .question-form input,
+.game-app .search-bar,
+.game-app .diary-delivery input[type="email"],
+.game-app .voice-language select {
+  background: #0b152b;
+  color: #e5f0ff;
+  border-color: #41627f;
+}
+.game-app .travel-diary textarea {
+  background: repeating-linear-gradient(#101e35, #101e35 28px, #2d4059 29px);
+  color: #e2efff;
+}
+.game-app .diary-tabs button[aria-pressed="true"] {
+  background: #22476a;
+}
+.game-app .diary-count,
+.game-app .diary-pocket small {
+  color: #a5c9db;
+}
+.game-app .receipt .receipt-line,
+.game-app .receipt h2 {
+  color: #e4f4ff;
+}
+.game-app .proof .tags span {
+  background: #24354f;
+}
+.game-app .faq-list button {
+  color: #cce5f2;
+}
+.game-app .moment-popup p {
+  line-height: 1.65;
+  font-size: 12px;
+}
+.game-app .moment-popup {
+  max-height: calc(100dvh - 330px);
+  overflow: auto;
+}
+@media (max-width: 760px) {
+  .enable-memories {
+    left: 12px;
+    right: 12px;
+    top: 140px;
+    font-size: 10px;
+  }
+  .reduced-motion .moment-popup {
+    top: 187px;
+  }
+  .game-app .moment-popup {
+    max-height: 250px;
+  }
+  .game-app .moment-popup p {
+    font-size: 11px;
+  }
+  .event-year {
+    font-size: 9px;
+    padding: 5px 7px;
+    margin-top: 8px;
+  }
+}
+.game-app .journey-chip strong,
+.game-app .journey-number,
+.game-app .journey-number small {
+  color: #d7f5ff;
+}
+.game-app .game-bottom-meta {
+  color: #b9d9f3;
+}
+.game-app .moment-tag {
+  color: #a0bbd4;
+}

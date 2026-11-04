@@ -14,7 +14,7 @@
 
 ## Size and build notes
 
-All JavaScript/CSS chunks together: **240,020 bytes gzip** in the final verified build, below the 300,000-byte gate. The live 3D chunk is about 515 KB uncompressed / 135 KB gzip; Vite emits its standard 500 KB raw-chunk advisory. The entire scene engine is loaded lazily and the compressed budget passes. Public assets, PDFs and transcripts total about 3 MB, separate from code; evidence images use lazy loading.
+All JavaScript/CSS chunks together: **244,610 bytes gzip** in the final verified build, below the 300,000-byte gate. The live 3D chunk is about 515 KB uncompressed / 135 KB gzip; Vite emits its standard 500 KB raw-chunk advisory. The entire scene engine is loaded lazily and the compressed budget passes. Public assets, PDFs and transcripts total about 3 MB, separate from code; evidence images use lazy loading.
 
 Forty-six output files include the interactive entry, 15 static case studies, Work, Sources, Story, runtime notices, compressed assets and original resume PDFs. No PRD, movie reference, credential secret or model checkpoint is in the public output.
 
@@ -27,3 +27,7 @@ Forty-six output files include the interactive entry, 15 static case studies, Wo
 - GitHub Actions workflow is prepared but has not run on GitHub.
 
 The source bundle is ready for handoff. No public deployment or email integration is claimed to be live.
+
+## Cyberpunk and radio revision
+
+The night-city revision adds emissive street/building trim, skyline/traffic, visible three-act memory actions, detailed episode summaries, year signboards and a rear-saddle camera during travel. The 27 unit checks and production build pass; six affected desktop/mobile journey checks pass. Two viewport captures of the backseat camera and the Japan/Dubai scenes were inspected. The local Japan render sample remains 60 FPS / 17 ms p95; this is not a physical-phone benchmark. The two new desktop/mobile music tests pass: browser audio starts with travel, mute suspends the context, unmute resumes it, and Play/Pause controls work. See CYBERPUNK-REVISION.md and MUSIC.md for the latest product direction.

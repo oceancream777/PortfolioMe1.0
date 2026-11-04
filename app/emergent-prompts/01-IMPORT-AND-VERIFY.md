@@ -41,3 +41,7 @@ TASK FOR THIS RUN
 5. Report results and stop. No publishing, new image/video generation, database, model integration or connector emails in this run. The separate email prompt is next.
 
 If files are missing or the repository is wrong, report that specific issue instead of spending credits recreating the project.
+
+LATEST VISUAL REVISION — read docs/CYBERPUNK-REVISION.md before editing. The owner explicitly requests modern cyberpunk night-city styling, visible action in every event, concrete explanatory descriptions, event-year signboards, and a backseat travel POV showing Aryan's back as he drives. The code has been revised accordingly. Preserve this latest direction; it supersedes the early pastel/clay art brief. Inspect the active animations with reduced motion OFF. If the OS requests reduced motion, preserve the visible opt-in rather than silently calling static scenes animated. Give Dubai an undated sign until its year is supplied; never invent an exact year.
+
+MUSIC: retain City After Dark, the included original 90s-inspired procedural cyberpunk soundtrack (src/audio.ts, docs/MUSIC.md). Default music preference is on; booking/boarding unlocks Web Audio and music plays during travel. Preserve visible Play/Pause and independent Mute controls, hidden-tab pause and browser autoplay handling. Do not replace it with an unlicensed commercial song or add a paid music API. No additional asset-generation spend is needed.

@@ -36,3 +36,5 @@ Reference photos and resumes are owner-supplied, not claimed to be open-source m
 Three.js, React, Vite, TypeScript and Lucide support the browser implementation. Dependency license files remain available in their installed packages; THIRD-PARTY-NOTICES.txt records included runtime notices. No model weights or GPU requirement ship to visitors.
 
 The PRD explicitly permits limited/no-model launch and offline generation. This build follows that route: procedural actors supply the requested live 3D motion and control cost. Model research and a future optional workflow are in OPTIONAL-OFFLINE-MODELS.md; those models were not downloaded or executed.
+
+Latest music: City After Dark is an original procedural 110 BPM cyberpunk/synthwave composition, generated in-browser without external recordings or samples. See MUSIC.md for use permission and playback controls. The night-city palette supersedes the initial clay-city art direction; the original pickup character artwork remains.

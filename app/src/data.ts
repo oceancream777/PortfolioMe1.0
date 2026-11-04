@@ -607,3 +607,36 @@ export const skills = {
   ],
 };
 export const getMilestone = (id: string) => milestones.find((m) => m.id === id);
+
+// Roadside explanations are intentionally concrete; full source variants stay in evidence.
+const roadsideDescriptions: Record<string, string> = {
+  campus:
+    "At VIT E-Cell, Aryan anchored campus activities and helped turn a Research Department skit into an interactive presentation. Watch him take the microphone, introduce the idea and involve the audience.",
+  buildathon:
+    "Aryan hosted and anchored an E-Cell buildathon, helping teams explain their prototypes. This memory shows him opening the session, visiting a team’s laptop and bringing their demo to the audience.",
+  arena:
+    "At IIT Bombay, Aryan competed in an entrepreneurship competition and is listed as a finalist in the resumes. The scene follows his pitch, a discussion with the judges and the team’s response.",
+  japan:
+    "In Japan, Aryan worked on an ETF investment-platform concept with University of Tokyo context: market research, onboarding flows and portfolio simulations. His owner-described ambassador greeting and hackathon are staged as a greeting, prototype session and final presentation.",
+  bank: "At Euro Exim Bank, Aryan worked on trade-finance workflows, KYC/AML automation and SWIFT documentation dashboards. Watch documents move through review and approval; the resumes report 22% process improvement and 30% better documentation visibility.",
+  growth:
+    "At OneLab, Aryan used Python/R pipelines, lead scoring, cohort segmentation and A/B tests for APAC/EU outreach. He compares two campaigns, reviews the response data and adjusts the next outreach experiment.",
+  loan: "Loan Sakhi combines thin-file credit assessment with vernacular, offline-first product design. Aryan’s resumes describe 40+ interviews and pilot outcomes; the scene shows a borrower interview, a phone walkthrough and an explained decision.",
+  merchant:
+    "Aryan’s merchant-credit project uses settlement velocity, refunds, disputes and cashflow volatility to assess a small business. Watch him review a shopkeeper’s transactions, identify a risk signal and explain the cashflow assessment.",
+  recovery:
+    "RecovPilot compares retries, reminders, payment links and incentives against taking no action. Aryan inspects competing interventions, checks approval controls and selects an action based on incremental net recovery—not simply retrying every payment.",
+  risk: "Aryan built a geopolitical and credit-risk prototype using macro, CDS, FX and commodity signals with VAR/RF/SVM and Monte Carlo methods. The scene shows him introducing a shock, comparing scenarios and explaining the model’s uncertainty.",
+  convention:
+    "Aryan’s HPAIR chapter centres on delegation leadership in policy and sustainable technology. Watch him address a group, invite different perspectives and bring their discussion back into a shared recommendation.",
+  case: "In an owner-described campus case-study competition, Aryan worked through a business brief and presented a recommendation. The invented staging shows the team debating assumptions, assembling a case and responding to a judging panel.",
+  dubai:
+    "Aryan describes a company-based project visit in DIFC Dubai, referred to as TABI in conversation and Tabby in the photo folder. A fictional colleague briefs him, they sketch a product problem and he walks through an idea; no unprovided business result is asserted.",
+  princeton:
+    "Aryan’s resumes record impact-case recognition at Princeton Business Today: 3rd place in consulting and Top-5 in hybrid. The staged loop shows his team framing the problem, presenting the impact case and responding to questions.",
+  credentials:
+    "Aryan’s toolkit spans NISM research analysis, FMVA, Oracle and IBM product/AI learning. He studies a topic, applies it to a small exercise and presents a credential; each certificate and its date differences are linked in the evidence.",
+};
+for (const item of milestones)
+  if (roadsideDescriptions[item.id])
+    item.summary = roadsideDescriptions[item.id];

@@ -46,6 +46,7 @@ import { faqs, matchFAQ } from "./faq";
 import type { FAQ } from "./faq";
 import { submitQuestion } from "./question-client";
 import { CityAudio } from "./audio";
+import { eventEra } from "./era";
 import { Diary, DiaryDelivery } from "./TravelDiary";
 import { DIARY_KEY, readDiary, MAX_NOTES, MAX_TOTAL_CHARS } from "./diary";
 import type { DiaryNote } from "./diary";
@@ -580,7 +581,9 @@ export default function App() {
     }),
     [selectedNote, setSelectedNote] = useState<string | null>(null),
     [notice, setNotice] = useState("Aao, pura sheher dikhata hoon."),
-    [sound, setSound] = useState(false),
+    [sound, setSound] = useState(true),
+    [musicPlaying, setMusicPlaying] = useState(true),
+    [musicManual, setMusicManual] = useState(false),
     [reduced, setReduced] = useState(
       () =>
         window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -604,6 +607,7 @@ export default function App() {
     [previewLeft, setPreviewLeft] = useState(5),
     [mapOpen, setMapOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null),
+    audioUnlocked = useRef(false),
     languageRef = useRef<HTMLInputElement>(null),
     resumeDestination = useRef<string | null>(null),
     recognitionRef = useRef<any>(null),
@@ -763,6 +767,7 @@ export default function App() {
   }
   function board() {
     if (!conversationLanguage) return;
+    unlockMusic();
     event("BOARD");
     travel(resumeDestination.current || "campus");
     resumeDestination.current = null;
@@ -863,15 +868,29 @@ export default function App() {
       } catch {}
     }
   }, [state.index, state.visited, collected, inRide, current, target]);
+  const musicAudible =
+    sound &&
+    musicPlaying &&
+    !hidden &&
+    !paused &&
+    ((inRide && rideMode !== "stopped") || musicManual);
+  function unlockMusic() {
+    audioUnlocked.current = true;
+    void audio
+      .unlock()
+      .catch(() =>
+        setNotice("Use Play to enable the original city soundtrack."),
+      );
+  }
   useEffect(() => {
-    if (sound && !hidden && !paused)
-      audio.start().catch(() => {
-        setSound(false);
-        setNotice("Audio could not start. Captions are available.");
+    if (audioUnlocked.current && musicAudible)
+      void audio.start().catch(() => {
+        setMusicPlaying(false);
+        setNotice("Use Play to enable the original city soundtrack.");
       });
     else audio.stop();
     return () => audio.stop();
-  }, [sound, hidden, paused]);
+  }, [musicAudible]);
   useEffect(() => () => recognitionRef.current?.abort(), []);
   function submitCommand(raw: string) {
     const c = parseCommand(raw);
@@ -1090,8 +1109,26 @@ export default function App() {
             <span>Contact</span>
           </button>
           <button
+            aria-label={musicAudible ? "Pause music" : "Play music"}
+            title="City After Dark · original 90s-inspired synthwave"
+            onClick={() => {
+              unlockMusic();
+              if (musicAudible) setMusicPlaying(false);
+              else {
+                setMusicPlaying(true);
+                setMusicManual(true);
+              }
+            }}
+          >
+            {musicAudible ? <Pause size={18} /> : <Play size={18} />}
+            <span>{musicAudible ? "Pause" : "Play"}</span>
+          </button>
+          <button
             aria-label={sound ? "Mute sound" : "Enable original music"}
-            onClick={() => setSound((s) => !s)}
+            onClick={() => {
+              unlockMusic();
+              setSound((s) => !s);
+            }}
           >
             {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </button>
@@ -1136,7 +1173,13 @@ export default function App() {
               </button>
             ))}
           </div>
-          <button className="primary book-game" onClick={() => event("BOOK")}>
+          <button
+            className="primary book-game"
+            onClick={() => {
+              unlockMusic();
+              event("BOOK");
+            }}
+          >
             Book the ride <ArrowRight size={20} />
           </button>
           <button className="text-button" onClick={() => setPanel("work")}>
@@ -1148,6 +1191,7 @@ export default function App() {
               onClick={() => {
                 setCollected(saved.visited);
                 resumeDestination.current = saved.stopId;
+                unlockMusic();
                 event("BOOK");
               }}
             >
@@ -1243,6 +1287,11 @@ export default function App() {
           </small>
         </section>
       )}
+      {inRide && reduced && (
+        <button className="enable-memories" onClick={() => setReduced(false)}>
+          Reduced motion is on · Enable animated memories
+        </button>
+      )}
       {inRide && (
         <>
           <div className="journey-chip">
@@ -1285,6 +1334,7 @@ export default function App() {
                     : `${previewLeft}s GLIMPSE`
                   : "15s LIVING MEMORY"}
               </span>
+              <div className="event-year">{eventEra(m.id)}</div>
               <h2>{m.title}</h2>
               <p>{m.summary}</p>
               {rideMode === "stopped" && (

@@ -6,6 +6,7 @@ const browser = await chromium.launch({
     ? { executablePath: process.env.CHROME_PATH }
     : {}),
 });
+const origin = process.env.TEST_URL || "http://127.0.0.1:3000";
 const results = [];
 try {
   for (const viewport of [
@@ -14,7 +15,7 @@ try {
   ]) {
     const page = await browser.newPage({ viewport, reducedMotion: "reduce" });
     for (const id of ["japan", "dubai", "press"]) {
-      await page.goto("http://127.0.0.1:3000/");
+      await page.goto(origin + "/");
       await page.evaluate(
         (stopId) =>
           localStorage.setItem(
@@ -85,7 +86,7 @@ try {
     }
     await page.close();
   }
-  const response = await fetch("http://127.0.0.1:3000/api/questions", {
+  const response = await fetch(origin + "/api/questions", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ question: "test", consent: true }),

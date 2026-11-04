@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { eventEra } from "./era";
+import { getMilestone } from "./data";
 import { createAryan, animateAryan } from "./avatar";
 import type { Outfit } from "./avatar";
 import {
@@ -93,7 +95,7 @@ export function Game({
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.setClearColor("#cfdfd2");
+    renderer.setClearColor("#080d26");
     renderer.domElement.setAttribute(
       "aria-label",
       "D’aM City passenger view. Aryan drives a predetermined route. Say Stop here to pause or Continue to move on. Hindi and Hinglish alternatives also work.",
@@ -101,7 +103,7 @@ export function Game({
     renderer.domElement.tabIndex = 0;
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog("#cfdfd2", 75, 170);
+    scene.fog = new THREE.Fog("#080d26", 75, 170);
     const camera = new THREE.PerspectiveCamera(
       48,
       el.clientWidth / el.clientHeight,
@@ -109,8 +111,8 @@ export function Game({
       220,
     );
     camera.position.set(0, 10, 77);
-    scene.add(new THREE.HemisphereLight("#fff5d9", "#79947a", 2.4));
-    const sun = new THREE.DirectionalLight("#fff0d1", 3.2);
+    scene.add(new THREE.HemisphereLight("#7f9cff", "#141128", 2.0));
+    const sun = new THREE.DirectionalLight("#a2ceff", 2.7);
     sun.position.set(-35, 55, 28);
     sun.castShadow = true;
     sun.shadow.mapSize.set(1024, 1024);
@@ -126,7 +128,23 @@ export function Game({
       if (!materials.has(c))
         materials.set(
           c,
-          new THREE.MeshStandardMaterial({ color: c, roughness: 0.88 }),
+          new THREE.MeshStandardMaterial({
+            color:
+              (
+                {
+                  "#91ad87": "#06091b",
+                  "#b8c5a0": "#10192e",
+                  "#9a9f8f": "#101628",
+                  "#d4cfb1": "#202a45",
+                  "#d4c5a5": "#202b44",
+                  "#eee0ba": "#344262",
+                  "#e5dfc7": "#36cddd",
+                  "#304f47": "#112039",
+                } as Record<string, string>
+              )[c] || c,
+            roughness: 0.48,
+            metalness: 0.25,
+          }),
         );
       return materials.get(c)!;
     };
@@ -188,8 +206,8 @@ export function Game({
       text: string,
       w: number,
       h: number,
-      bg = "#fbf2d5",
-      fg = "#2d5849",
+      bg = "#111b34",
+      fg = "#67efff",
     ) {
       const canvas = document.createElement("canvas");
       canvas.width = 1024;
@@ -235,7 +253,15 @@ export function Game({
         h = s.kind === "tower" ? 18 : s.kind === "observatory" ? 12 : 7;
       colliders.push({ x: s.x, z: s.z, w: w / 2 + 0.8, d: d / 2 + 0.8 });
       box(s.x, 0.18, s.z, w + 4, 0.3, d + 4, "#d4cfb1");
-      box(s.x, h / 2 + 0.4, s.z, w, h, d, s.color);
+      box(
+        s.x,
+        h / 2 + 0.4,
+        s.z,
+        w,
+        h,
+        d,
+        ["#202a50", "#30234b", "#173e50", "#30315c"][index % 4],
+      );
       box(s.x, h + 0.65, s.z, w + 1, 0.5, d + 1, "#eee0ba");
       box(s.x, 0.36, s.z + 8, w + 2, 0.2, 4, "#d4c5a5");
       if (s.kind === "japan") {
@@ -264,11 +290,11 @@ export function Game({
           h + 1,
           s.z,
           4,
-          s.kind === "press" ? "#c4a56c" : "#e2c586",
+          s.kind === "press" ? "#c4a56c" : "#664491",
         );
         dome.scale.y = 2.3;
         for (const xx of [-5, -2.5, 2.5, 5])
-          cylinder(s.x + xx, 3.7, s.z + 5.8, 0.25, 6.5, "#f6e7c7");
+          cylinder(s.x + xx, 3.7, s.z + 5.8, 0.25, 6.5, "#344366");
       } else if (s.kind === "construction") {
         box(s.x, 15, s.z, 0.7, 20, 0.7, "#d8a257");
         box(s.x + 5, 24, s.z, 15, 0.5, 0.5, "#d8a257");
@@ -333,7 +359,7 @@ export function Game({
     // Gateway and the visitor's pickup bay.
     for (const x of [-6, 6]) {
       box(x, 4.3, 49, 2.3, 8.6, 3, "#6b9983");
-      ball(x, 9.1, 49, 1.5, "#e4c079");
+      ball(x, 9.1, 49, 1.5, "#b550ce");
       box(x, 1, 49, 3, 2, 3.6, "#e3d6b1");
     }
     box(0, 8.6, 49, 14, 2, 2.8, "#67927d");
@@ -352,6 +378,69 @@ export function Game({
     chai.position.set(-13, 3, 60.1);
     scene.add(chai);
 
+    const neonMaterials = ["#18eaff", "#f43ad0", "#9669ff"].map(
+      (color) => new THREE.MeshBasicMaterial({ color }),
+    );
+    function neon(
+      x: number,
+      y: number,
+      z: number,
+      w: number,
+      h: number,
+      d: number,
+      index = 0,
+    ) {
+      const mesh = new THREE.Mesh(geoBox, neonMaterials[index % 3]);
+      mesh.position.set(x, y, z);
+      mesh.scale.set(w, h, d);
+      scene.add(mesh);
+      return mesh;
+    }
+    for (const s of worldStops) {
+      neon(s.x, 0.52, s.z + 9, 14, 0.08, 0.12);
+      for (const x of [-6.3, 6.3])
+        neon(s.x + x, 4.4, s.z + 5.9, 0.13, 8, 0.13, 1);
+      neon(s.x, 8.4, s.z + 5.9, 13, 0.12, 0.12, 2);
+      const era = label(eventEra(s.id), 9, 1, "#10192e", "#51f3fa");
+      era.position.set(s.x, 9.7, s.z + 5.9);
+      scene.add(era);
+    }
+    for (let i = 0; i < 22; i++) {
+      const x = i % 2 ? -76 : 76,
+        z = -92 + Math.floor(i / 2) * 15,
+        h = 15 + ((i * 7) % 30);
+      box(x, h / 2, z, 8, h, 10, "#16243e");
+      for (let y = 3; y < h; y += 4)
+        neon(x + (i % 2 ? -4.1 : 4.1), y, z, 0.1, 0.5, 7, i);
+    }
+    for (const x of roadsX)
+      for (const edge of [-4.25, 4.25])
+        neon(x + edge, 0.14, -12, 0.08, 0.06, 174);
+    const hoverTraffic = Array.from({ length: 8 }, (_, i) => {
+      const g = new THREE.Group();
+      box(0, 0, 0, 1.1, 0.45, 2.2, "#283757", g);
+      const glow = new THREE.Mesh(geoBox, neonMaterials[i % 3]);
+      glow.scale.set(1.15, 0.12, 2.25);
+      glow.position.y = -0.3;
+      g.add(glow);
+      scene.add(g);
+      return g;
+    });
+    const stars = new THREE.BufferGeometry(),
+      points = [];
+    for (let i = 0; i < 160; i++)
+      points.push(
+        Math.sin(i * 93) * 110,
+        30 + (i % 17) * 3,
+        Math.cos(i * 71) * 100,
+      );
+    stars.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+    scene.add(
+      new THREE.Points(
+        stars,
+        new THREE.PointsMaterial({ color: "#7fa9ef", size: 0.18 }),
+      ),
+    );
     // Each memory has an original 3D cast and a three-beat action, not historical footage.
     const memories: {
       id: string;
@@ -363,6 +452,10 @@ export function Game({
       baseX: number;
       baseZ: number;
       rig: ReturnType<typeof createAryan>;
+      actionObject: THREE.Object3D;
+      statusSign: THREE.Mesh;
+      statusTextures: THREE.Texture[];
+      beat: number;
     }[] = [];
     function person(
       x: number,
@@ -552,12 +645,59 @@ export function Game({
         experiment.position.set(s.x + 2.2, 4.45, s.z + 7.6);
         scene.add(experiment);
       }
+      // A carried object makes the task visible: microphone, work tablet or document.
+      const handheld = new THREE.Group();
+      const publicSpeaking = [
+        "campus",
+        "buildathon",
+        "arena",
+        "princeton",
+        "convention",
+        "press",
+      ].includes(s.id);
+      if (publicSpeaking) {
+        cylinder(0, 0, 0, 0.07, 0.4, "#4b6079", handheld);
+        ball(0, 0.25, 0, 0.12, "#c5d6ed", handheld);
+      } else {
+        box(0, 0, 0, 0.52, 0.7, 0.06, "#253956", handheld);
+        box(0, 0, 0.04, 0.43, 0.54, 0.02, "#58dae9", handheld);
+      }
+      handheld.position.set(0, -0.72, 0.12);
+      performer.rig.arms[0].add(handheld);
+      const actionObject = box(
+        s.x + 1.8,
+        2.1,
+        s.z + 8.6,
+        0.6,
+        0.45,
+        0.3,
+        "#f4bd72",
+      );
+      const captions = getMilestone(s.id)?.beats || [
+        "Welcome",
+        "Ask a question",
+        "Discuss the work",
+      ];
+      const statuses = captions.map((text) => {
+        const board = label(text, 11, 1, "#11182d", "#58eff7");
+        return board.material as THREE.MeshBasicMaterial;
+      });
+      const statusSign = new THREE.Mesh(
+        new THREE.PlaneGeometry(11, 1),
+        statuses[0],
+      );
+      statusSign.position.set(s.x, 4.5, s.z + 9);
+      scene.add(statusSign);
       const memorySet = new THREE.Group();
       for (const child of [...scene.children])
         if (!before.has(child)) memorySet.add(child);
       scene.add(memorySet);
       memories.push({
         id: s.id,
+        actionObject,
+        statusSign,
+        statusTextures: statuses.map((m) => m.map!),
+        beat: -1,
         set: memorySet,
         actor: performer.g,
         arm: performer.arm,
@@ -587,7 +727,7 @@ export function Game({
     }
     box(-0.45, 0.85, 0, 0.65, 0.55, 1.6, "#356e63", car);
     ball(-0.45, 1.05, -0.7, 0.42, "#e7d8b6", car);
-    box(-0.45, 1.2, 0.35, 0.65, 0.18, 0.8, "#967451", car);
+    box(-0.45, 1.2, 0.9, 0.65, 0.18, 1.9, "#967451", car);
     box(1.0, 0.75, 0.2, 1.05, 0.55, 1.65, "#356e63", car);
     box(1.0, 1, 0.35, 0.85, 0.3, 0.8, "#e3c9a1", car);
     box(1, 0.9, -0.55, 0.95, 0.65, 0.35, "#e7d8b6", car);
@@ -739,11 +879,46 @@ export function Game({
               ((st.focusStop === mem.id ? t - memoryStart : t) % length) /
               length;
           animateAryan(mem.rig, cycle, mem.id, t);
-          const a = Math.sin(cycle * Math.PI * 2);
-          mem.actor.position.x = mem.baseX + Math.sin(cycle * Math.PI) * 0.35;
-          mem.actor.rotation.y = a * 0.15;
+          const a = Math.sin(cycle * Math.PI * 2),
+            progress = Math.sin(cycle * Math.PI) ** 2;
+          const seated = mem.id === "press";
+          mem.actor.position.x = mem.baseX + (seated ? 0 : progress * 2.0);
+          mem.actor.position.z =
+            mem.baseZ + Math.sin(cycle * Math.PI * 2) * 0.35;
+          mem.actor.rotation.y = seated
+            ? 0
+            : cycle < 0.33
+              ? -0.25
+              : cycle < 0.67
+                ? 0.8
+                : 0;
+          const beat = Math.min(2, Math.floor(cycle * 3));
+          if (mem.beat !== beat) {
+            mem.beat = beat;
+            const material = mem.statusSign.material as THREE.MeshBasicMaterial;
+            material.map = mem.statusTextures[beat];
+            material.needsUpdate = true;
+          }
+          mem.actionObject.position.y =
+            2.1 + Math.sin(cycle * Math.PI * 2) * 0.65;
+          mem.actionObject.rotation.y = cycle * Math.PI * 2;
+          mem.actionObject.position.x =
+            mem.baseX + 3 + Math.sin(cycle * Math.PI * 2) * 1.2;
+
           mem.tokens.forEach((o, i) => {
             o.rotation.y = Math.sin(t * 0.6 + i) * 0.15;
+            if (o instanceof THREE.Group && o.userData.arms) {
+              o.userData.arms[1].rotation.z =
+                -0.4 - Math.sin(cycle * Math.PI * 4 + i) * 0.7;
+              o.position.y =
+                Math.max(0, Math.sin(cycle * Math.PI * 4 + i)) * 0.1;
+            }
+            if (
+              o instanceof THREE.Mesh &&
+              ["growth", "risk", "japan", "dubai"].includes(mem.id)
+            )
+              o.scale.y =
+                0.5 + Math.abs(Math.sin(cycle * Math.PI * 2 + i)) * 2.3;
             if (o instanceof THREE.Mesh && mem.id === "bank")
               o.position.x = mem.baseX + 2.7 + ((cycle * 4 + i) % 4);
             if (mem.id === "recovery" && i === 4)
@@ -753,6 +928,13 @@ export function Game({
         }
       }
       if (!st.reduced && !st.paused) {
+        hoverTraffic.forEach((vehicle, i) =>
+          vehicle.position.set(
+            roadsX[i % 3] + 2,
+            1.1 + Math.sin(t + i) * 0.12,
+            ((t * (i % 2 ? 3 : -3) + i * 25 + 1000) % 155) - 90,
+          ),
+        );
         moving.forEach(
           (o, i) => (o.position.y = 0.55 + Math.sin(t * 2 + i) * 0.1),
         );
@@ -777,8 +959,11 @@ export function Game({
         desired.set(car.position.x + 1.2, 5.1, car.position.z + 10.5);
         look.set(stop.x - 0.7, 2.9, stop.z + 7.4);
       } else if (passengerView) {
-        desired.set(1, 2.6, 0.4).applyAxisAngle(up, angle).add(car.position);
-        look.set(1, 2.4, -15).applyAxisAngle(up, angle).add(car.position);
+        desired
+          .set(-0.45, 2.9, 2.25)
+          .applyAxisAngle(up, angle)
+          .add(car.position);
+        look.set(-0.45, 2.5, -15).applyAxisAngle(up, angle).add(car.position);
       } else {
         desired
           .set(0, st.reduced ? 12 : 9, 15)

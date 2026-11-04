@@ -215,7 +215,9 @@ export function animateAryan(
     action = cycle > 0.33 && cycle < 0.72;
   rig.head.rotation.y = Math.sin(time * 0.8) * 0.13;
   rig.head.rotation.z = Math.sin(time * 0.6) * 0.025;
-  rig.body.position.y = Math.sin(time * 1.5) * 0.015;
+  rig.body.position.y = Math.sin(cycle * Math.PI * 4) * 0.08;
+  rig.arms[0].rotation.x = 0;
+  rig.arms[0].rotation.z = 0.1;
   rig.arms[0].rotation.z = 0.1;
   rig.arms[1].rotation.z = action ? -0.85 : -0.15;
   rig.arms[1].rotation.x = action ? -0.6 : 0;
@@ -232,7 +234,25 @@ export function animateAryan(
     rig.arms[1].rotation.x = -0.8;
   }
   if (kind !== "press") {
-    rig.legs[0].rotation.x = wave * 0.025;
-    rig.legs[1].rotation.x = -wave * 0.025;
+    rig.legs[0].rotation.x = Math.sin(cycle * Math.PI * 8) * 0.32;
+    rig.legs[1].rotation.x = -Math.sin(cycle * Math.PI * 8) * 0.32;
+    if (cycle < 0.33) {
+      rig.arms[0].rotation.x = -0.9;
+      rig.arms[1].rotation.z = -1.25 + Math.sin(cycle * Math.PI * 16) * 0.35;
+      rig.head.rotation.y = 0.35;
+    } else if (cycle < 0.67) {
+      rig.arms[0].rotation.x = -1.3;
+      rig.arms[1].rotation.x = -1.15 + Math.sin(cycle * Math.PI * 20) * 0.25;
+      rig.arms[1].rotation.z = -0.35;
+      rig.head.rotation.x = 0.18;
+    } else {
+      rig.arms[0].rotation.x = -0.75;
+      rig.arms[1].rotation.z = -1.1;
+      rig.arms[1].rotation.x = -0.5;
+      rig.head.rotation.x = 0;
+    }
+    if (kind === "japan" && cycle < 0.18)
+      rig.body.rotation.x = Math.sin((cycle / 0.18) * Math.PI) * 0.2;
+    else rig.body.rotation.x = 0;
   }
 }
